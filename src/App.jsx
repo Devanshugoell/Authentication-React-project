@@ -1,7 +1,12 @@
 import React from "react";
+import Login from "./components/Login/Login";
 
 const App = () => {
-  return <></>;
+  return (
+    <>
+      <Login />
+    </>
+  );
 };
 
 export default App;
