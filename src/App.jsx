@@ -1,12 +1,27 @@
 import React from "react";
 import Login from "./components/Login/Login";
+import Register from "./components/Register/Register";
+import { Routes, Route } from "react-router-dom";
+import PrivateRoute from "./components/PrivateRoute/PrivateRoute";
+import Dashboard from "./components/Dashboard/Dashboard";
 
-const App = () => {
+function App() {
   return (
-    <>
-      <Login />
-    </>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
+      {/* Protected Route */}
+      <Route
+        path="/dashboard"
+        element={
+          <PrivateRoute>
+            <Dashboard />
+          </PrivateRoute>
+        }
+      />
+    </Routes>
   );
-};
+}
 
 export default App;
