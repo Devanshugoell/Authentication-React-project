@@ -18,8 +18,13 @@ const Login = () => {
     try {
       console.log("This is data before sending" , data)
       const response = await api.post("/auth/login", data);
-      login(response.data.token); // save to context + localStorage
-navigate("/dashboard");  // redirect
+      console.log("API Response:", response.data);
+      if (!response.data.access_token && !response.data.token) {
+        throw new Error("No token received from server");
+      }
+      const token = response.data.access_token || response.data.token;
+      login(token); // save to context + localStorage
+      navigate("/dashboard");  // redirect
     } catch (error) {
       console.error("Login failed:", error.response?.data || error.message);
     }

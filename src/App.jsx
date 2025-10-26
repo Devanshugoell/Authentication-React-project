@@ -8,6 +8,14 @@ import Dashboard from "./components/Dashboard/Dashboard";
 function App() {
   return (
     <Routes>
+      <Route
+        path="/"
+        element={
+          <PrivateRoute>
+            <Dashboard />
+          </PrivateRoute>
+        }
+      />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
